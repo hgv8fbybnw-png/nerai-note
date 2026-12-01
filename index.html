@@ -40,7 +40,8 @@
    版28：グールポイント計算の「狙い撃ち」を解放の期待度のすぐ下へ動かし、見分け方の下に「エピソードボーナスとAT直撃」（エピボの画面の写真・データカウンターの見分け方の画像・回数を見る画面の写真・ptの数え方）を足した（2026-12-01）
    版29：解放の例の画像の20GのATに獲得枚数「68枚」を足した（オーナー「ここ獲得枚数68枚とかで入れておいて欲しい」）（2026-12-01）
    版30：解放の例の画像を、写真で13連の切断から数えてちょうど9pt目になる20GのAT（CZ 74のあと）の所で作り直した（オーナー「作り直して」）（2026-12-01）
-   版31：解放の例の画像を2段にし、上の段に解放のあと（0ptから数え直して1pt・2pt）を足した（オーナー「解放の後の１から数えるも見せたいから作成して画像更新して」）（2026-12-01） */
+   版31：解放の例の画像を2段にし、上の段に解放のあと（0ptから数え直して1pt・2pt）を足した（オーナー「解放の後の１から数えるも見せたいから作成して画像更新して」）（2026-12-01）
+   版32：グールポイント計算のいちばん下に「練習問題」（レベル1〜6）を足した。問題の画像と問いを出し、「答えを見る」を押すと答えの画像（ptの札・駆け抜けの四角）と数え方が出る（2026-12-01） */
 :root{
   --bg:#eef0f3; --card:#fff; --line:#e3e5e9; --ink:#1f2328; --sub:#8b9099; --link:#3d6ee0;
   --head:#fff; --chip:#f2f3f5; --dark:#000;
@@ -239,6 +240,13 @@ textarea.fi.big{min-height:11em}
 .gd>summary::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(45deg);margin:0 4px 4px 0;transition:transform .2s}
 .gd[open]>summary::after{transform:rotate(-135deg);margin:4px 4px 0 0}
 .gd[open]>summary{margin-bottom:8px}
+/* 版32：練習問題の「答えを見る」 */
+.gq{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.gq>summary{list-style:none;display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;font-weight:700;color:var(--link);border:1px solid var(--link);border-radius:999px;padding:6px 14px;-webkit-tap-highlight-color:transparent}
+.gq>summary::-webkit-details-marker{display:none}
+.gq>summary::after{content:"";width:7px;height:7px;border-right:2px solid var(--link);border-bottom:2px solid var(--link);transform:rotate(45deg);margin-bottom:3px;transition:transform .2s}
+.gq[open]>summary::after{transform:rotate(-135deg);margin:3px 0 0}
+.gq-a{font-size:20px!important;font-weight:800;margin:10px 0 2px!important}
 
 /* 用語の「？」と吹き出し（版5・2026-11-25。オーナーが見本を見て「この形で作る」）。
    四角は出さない：言葉の枠・押したときの灰色（tap-highlight）・吹き出しの枠線はなし。吹き出しは角の丸い面と、言葉を指す小さな三角 */
@@ -1262,6 +1270,7 @@ function gkLoad() {
 function gpCard(h, body) { return '<div class="term"><h3>' + esc(h) + '</h3>' + body + '</div>'; }
 function gpFold(h, body) { return '<details class="term gd"><summary><h3>' + esc(h) + '</h3></summary>' + body + '</details>'; }   /* 版24：押すとひらく。はじめはたたむ */
 function gpP(a) { return a.map(function (l) { return '<p>' + wj(l) + '</p>'; }).join(''); }
+function gpImg(f, h, alt) { return '<figure class="gphoto"><img src="img/' + f + '" width="720" height="' + h + '" alt="' + esc(alt) + '" loading="lazy" decoding="async"></figure>'; }   /* 版32：説明の字のない画像 */
 function gpUl(a) { return '<ul>' + a.map(function (l) { return '<li>' + wj(l) + '</li>'; }).join('') + '</ul>'; }
 function gpPic(f, w, h, cap, tall) { return '<figure class="gphoto' + (tall ? ' tall' : '') + '"><img src="img/' + f + '" width="' + w + '" height="' + h + '" alt="' + esc(cap) + '" loading="lazy" decoding="async"><figcaption>' + wj(cap) + '</figcaption></figure>'; }   /* 版26：オーナーの写真 */
 function renderGhoul() {
@@ -1298,7 +1307,20 @@ function renderGhoul() {
       gpP(['台のボタンを押すと、エピソードボーナスの回数を見られます。']) +
       gpPic('ghoul_epikaisu.jpg', 720, 539, 'エピソードボーナスの回数を見る画面（黄色の枠）') +
       gpP(['獲得枚数と回数を見れば、エピソードボーナスかAT直撃かを見分けられます。'])) +
-    gpCard('エピソードボーナスとptの数え方', gpUl(['AT表記が2つ並んでいても、エピソードボーナス＋ATなら1連です。駆け抜けなので、ptが貯まります。', '獲得枚数が100枚以下で、回数の画面が0回なら、エピソードボーナスではなくAT直撃です。AT2連になるので駆け抜けではなく、ptは貯まりません。']));
+    gpCard('エピソードボーナスとptの数え方', gpUl(['AT表記が2つ並んでいても、エピソードボーナス＋ATなら1連です。駆け抜けなので、ptが貯まります。', '獲得枚数が100枚以下で、回数の画面が0回なら、エピソードボーナスではなくAT直撃です。AT2連になるので駆け抜けではなく、ptは貯まりません。'])) +
+    '<div class="gh">練習問題</div>' +   /* 版32：オーナー「練習問題をレベル別で用意したい　内容に応じた画像と問題を作成して載せて」。画像は 台の情報/道具の控え/練習問題を作る.py */
+    gpCard('レベル1　AT直撃・エピボなし', gpImg('ghoul_rq1.png', 538, 'レベル1の問題の当選履歴') + gpP(['今は何ptですか？']) +
+      '<details class="gq"><summary>答えを見る</summary><p class="gq-a">12pt</p>' + gpImg('ghoul_ra1.png', 538, 'レベル1の答え') + gpP(['CZ失敗が9回、駆け抜けが3回で12ptです。', '4連はATが続いたので、ふえません。']) + '</details>') +
+    gpCard('レベル2　AT直撃あり', gpImg('ghoul_rq2.png', 538, 'レベル2の問題の当選履歴') + gpP(['エピソードボーナスの回数の画面は0回でした。今は何ptですか？']) +
+      '<details class="gq"><summary>答えを見る</summary><p class="gq-a">10pt</p>' + gpImg('ghoul_ra2.png', 538, 'レベル2の答え') + gpP(['287GのATは64枚で、回数の画面も0回なのでAT直撃です。うしろのATと2連になるので駆け抜けではなく、ふえません。', 'CZ失敗が7回、駆け抜けが3回で10ptです。']) + '</details>') +
+    gpCard('レベル3　AT直撃の表記が3回', gpImg('ghoul_rq3.png', 538, 'レベル3の問題の当選履歴') + gpP(['エピソードボーナスの回数の画面は1回でした。今は何ptですか？']) +
+      '<details class="gq"><summary>答えを見る</summary><p class="gq-a">9pt</p>' + gpImg('ghoul_ra3.png', 538, 'レベル3の答え') + gpP(['G数が10以上のATが3回ありますが、回数の画面は1回なので、エピソードボーナスは102枚の156GのATだけです。エピボ＋ATで1連＝駆け抜けなので＋1です。', '213G（58枚）と341G（76枚）はAT直撃なので、ふえません。', 'CZ失敗が5回、駆け抜けが3回、エピボ＋ATが1回で9ptです。']) + '</details>') +
+    gpCard('レベル4　解放のあと', gpImg('ghoul_rq4.png', 538, 'レベル4の問題の当選履歴') + gpP(['今は何ptですか？']) +
+      '<details class="gq"><summary>答えを見る</summary><p class="gq-a">2pt</p>' + gpImg('ghoul_ra4.png', 538, 'レベル4の答え') + gpP(['95GのCZのあとの、AT中20G・72枚のATが解放です（10pt目）。', '解放のあと0ptから数え直して、CZ失敗1回と駆け抜け1回で2ptです。']) + '</details>') +
+    gpCard('レベル5　3ptから11連', gpImg('ghoul_rq5.png', 802, 'レベル5の問題の当選履歴') + gpP(['線の所で3ptでした。今は何ptですか？']) +
+      '<details class="gq"><summary>答えを見る</summary><p class="gq-a">8pt</p>' + gpImg('ghoul_ra5.png', 802, 'レベル5の答え') + gpP(['線のあとのCZ失敗で4ptになりますが、11連（10連以上）で切断して0ptにもどります。', 'そのあとCZ失敗が6回、駆け抜けが2回で8ptです。']) + '</details>') +
+    gpCard('レベル6　4ptから8連（上位CZあり）', gpImg('ghoul_rq6.png', 538, 'レベル6の問題の当選履歴') + gpP(['線の所で4ptでした。上位CZに入ったとき、差枚はマイナスでした。今は何ptですか？']) +
+      '<details class="gq"><summary>答えを見る</summary><p class="gq-a">10pt</p>' + gpImg('ghoul_ra6.png', 538, 'レベル6の答え') + gpP(['8連のなかのAT 8が上位CZですが、差枚がマイナスなので切れません。8連は10連より少ないので、これでも切れません。', '4ptからそのまま数えて、CZ失敗が4回、駆け抜けが2回で10ptです。']) + '</details>');
   gkDraw();
 }
 
