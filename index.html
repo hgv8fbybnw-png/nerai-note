@@ -33,7 +33,7 @@
    版21：ノートの画面の上に横のタブ（狙い目・イベント日・リセット台）。イベント日とリセット台は準備中（2026-12-01）
    版22：イベント日のタブに店ごとの中身（店名・店のリンク・日付▶︎台・補足）。中身は合言葉の奥の「_イベント日」（2026-12-01）
    版23：リセット台のタブに台ごとの中身（台名・狙い目・補足）。中身は合言葉の奥の「_リセット台」。狙い目は青い小さな札つきの行（2026-12-01）
-   版24：グールポイント計算を、上から「当選履歴の画像→その履歴でのptの数え方→解放しやすさと解放の期待度→解放の見分け方→狙い撃ち」に組み直した。数える道具と文の練習問題は外した（練習問題は画像つきで作り直す）。ptごとの期待度は合言葉の奥の「_喰ptの解放」（2026-12-01）。画像の線に「今日はここから0pt」「前日」を入れ、画像の下の説明は押すとひらく・たためる形に（はじめはたたむ。2026-12-01） */
+   版24：グールポイント計算を、上から「当選履歴の画像→その履歴でのptの数え方→解放しやすさと解放の期待度→解放の見分け方→狙い撃ち」に組み直した。数える道具と文の練習問題は外した（練習問題は画像つきで作り直す）。ptごとの期待度は合言葉の奥の「_喰ptの解放」（2026-12-01）。画像の線に「今日はここから0pt」「前日」を入れ、画像の下の説明は押すとひらく・たためる形に（はじめはたたむ。2026-12-01）。たためるのは「黄色の線から左へ、古い順に」だけにした（オーナー「黄色の線から左へ、古い順にここだけ」。2026-12-01） */
 :root{
   --bg:#eef0f3; --card:#fff; --line:#e3e5e9; --ink:#1f2328; --sub:#8b9099; --link:#3d6ee0;
   --head:#fff; --chip:#f2f3f5; --dark:#000;
@@ -225,7 +225,7 @@ textarea.fi.big{min-height:11em}
 .gk-r.z9 .gk-v{color:#c06d00}
 .gk-h p{font-size:12px!important;color:var(--sub);line-height:1.6;margin:6px 0 0!important}
 .gk-none{color:var(--sub)}
-/* 版24：画像の下の説明は押すとひらく（オーナー「下の詳細は縮められるようにして欲しい」） */
+/* 版24：画像のすぐ下の数え方（黄色の線から左へ、古い順に）だけ押すとひらく（オーナー「下の詳細は縮められるようにして欲しい」「黄色の線から左へ、古い順にここだけ」） */
 .gd>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .gd>summary::-webkit-details-marker{display:none}
 .gd>summary h3{margin:0}
@@ -1228,7 +1228,8 @@ function gkLoad() {
     });
   }).catch(function () {});
 }
-function gpCard(h, body) { return '<details class="term gd"><summary><h3>' + esc(h) + '</h3></summary>' + body + '</details>'; }   /* 版24：押すとひらく。はじめはたたむ */
+function gpCard(h, body) { return '<div class="term"><h3>' + esc(h) + '</h3>' + body + '</div>'; }
+function gpFold(h, body) { return '<details class="term gd"><summary><h3>' + esc(h) + '</h3></summary>' + body + '</details>'; }   /* 版24：押すとひらく。はじめはたたむ */
 function gpP(a) { return a.map(function (l) { return '<p>' + wj(l) + '</p>'; }).join(''); }
 function gpUl(a) { return '<ul>' + a.map(function (l) { return '<li>' + wj(l) + '</li>'; }).join('') + '</ul>'; }
 function renderGhoul() {
@@ -1236,7 +1237,7 @@ function renderGhoul() {
     '<figure class="gphoto"><img src="img/ghoul_pt3.png" width="720" height="538" alt="東京喰種のデータカウンターの当選履歴"><figcaption>' +
       wj('東京喰種のデータカウンターの当選履歴です（左が新しい）。黄色の線より右は前日の履歴です。今日の朝イチ（リセット後）の黄色の線から0ptで数えて、今は10pt。棒の上の黄色い字が、そのときのptです。「2連」は、CZからATに入って1回で終わった（駆け抜け）しるしです。') + '</figcaption></figure>' +
     '<div class="gh">この履歴でptを数える</div>' +
-    gpCard('黄色の線から左へ、古い順に', '<div class="gs">' + GSTEP.map(function (s) {
+    gpFold('黄色の線から左へ、古い順に', '<div class="gs">' + GSTEP.map(function (s) {
       return '<div class="gs-r' + (s[3] ? ' ' + s[3] : '') + '"><span class="gs-d">' + wj(s[0]) + '</span><span class="gs-p">' + esc(s[2]) + '</span><span class="gs-w">' + wj(s[1]) + '</span></div>';
     }).join('') + '</div>') +
     gpCard('① 数え始め', gpP(['リセット後・喰ptの解放後・切断後は、0ptから数えます。'])) +
