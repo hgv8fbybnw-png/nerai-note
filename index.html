@@ -30,7 +30,8 @@
    版18：版15の4語（レア役・AT・AT終了画面・アイキャッチ）は青に戻す（写真はそのまま）。黄色はこのあと送られる言葉から（2026-11-27）
    版19：台ごとの黄色の言葉（TPOST）。その投稿の中の言葉だけを黄色にし、押すとグラフの道具で作った画像と説明。1つめは聖闘士星矢黄金十二宮の「上位後」（2026-11-28。画像はオーナーの「写真通りで」で見本の1段目と同じ数字に。「基本12連」はオーナーの言葉で「12連以上後」に）。2つめはゴッドイーターの「ハンニバル敗北後」（2026-11-28。印は137G・43枚のAT。オーナー「左から5個目137g43枚が表記だ」「現在1gを追加して完成」）。3つめはシャーマンキングの「pt計算」、4つめは牙狼 闇を照らす者の「SGB後」（2026-11-28。オーナー「RBからAT４連がラッシュ」で言い方をRBに）。5つめはとある魔術の禁書目録2の「画面右下g数が緑or赤」で、オーナーの写真を切り取って出す（説明の文なし）。6つめはゴジラ対エヴァンゲリオン2の「メニュー画面＝ゴジラ」のゴジラ、7つめはSAO2の「メニュー画面アイテム」のアイテム（どちらも写真だけ。SAO2の写真はオーナーの「アイテムこっち」で画面の左に出るアイテムに差しかえ）。8つめは吉宗真打の「上位後」（星矢と同じ言葉でも投稿ごとに分かれる。画像は当選履歴と差枚グラフの2枚。1200枚の線はオーナーの写真の書きこみどおり）。9つめはからくりサーカス2の「連チャン後CZ2-3g表記」（オーナー「AT連チャン後のCZ2g 表記」「128gまで引き戻し」）。10こめはかぐや様は告らせたいの追記の「最重要項目」（オーナー「CZのみ、CZRB＝どっちも１スルー」。見る場所の下ではなく追記の頭）。11こめはLカバネリ海門決戦の「上位後」（2026-12-01。オーナー「ST/B連チャン中の8表記が海門回想という上位CZの表記」「最も近いこの表記から1250枚以上」。06_データカウンター作成の会話で足した。同じ日にオーナー「ST8から1250獲得の枚数矢印が欲しい」「st8が複数ある場合の起点がどこか」で、起点の8からの黄色の矢印と、8が複数ある例を2枚に。そのあとオーナー「画像一個にして欲しい」で写真の形の1枚だけに）。12こめはスマスロガールズ&パンツァーの「切断注意」（2026-12-01。オーナー「9連以上後AT表記40付近が切断位置」「そのためここからの差枚をカウント」。写真の16連のところだけ）
    版20：3本線のタブの用語集の下に「グールポイント計算」（東京喰種の喰ptの数え方・数える道具・練習問題）。中身はノートの投稿「東京喰種　喰ptを考慮した狙い方」から。数え始めは0pt（オーナーが選んだ）（2026-11-28）
-   版21：ノートの画面の上に横のタブ（狙い目・イベント日・リセット台）。イベント日とリセット台は準備中（2026-12-01） */
+   版21：ノートの画面の上に横のタブ（狙い目・イベント日・リセット台）。イベント日とリセット台は準備中（2026-12-01）
+   版22：イベント日のタブに店ごとの中身（店名・店のリンク・日付▶︎台・補足）。中身は合言葉の奥の「_イベント日」（2026-12-01） */
 :root{
   --bg:#eef0f3; --card:#fff; --line:#e3e5e9; --ink:#1f2328; --sub:#8b9099; --link:#3d6ee0;
   --head:#fff; --chip:#f2f3f5; --dark:#000;
@@ -60,6 +61,17 @@ header{position:sticky;top:0;z-index:5;background:var(--head);border-bottom:1px 
 .htabs{max-width:640px;margin:8px auto 0;display:flex;background:var(--chip);border-radius:10px;padding:3px}
 .htabs button{flex:1;padding:6px 0;border-radius:8px;font-size:14px;font-weight:600;color:var(--sub);-webkit-tap-highlight-color:transparent}
 .htabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+/* 版22：横のタブの中身（店ごとのカード） */
+.shop{background:var(--card);border-radius:12px;padding:14px 14px 12px;margin-bottom:10px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.shop h3{margin:0;font-size:17px;font-weight:700}
+.shop-u{display:inline-block;margin-top:6px;font-size:13px;color:var(--link);text-decoration:none;border:1px solid #c9d6f6;border-radius:14px;padding:3px 10px}
+.shop-r{margin-top:10px}
+.shop-d{display:flex;flex-wrap:wrap;gap:6px}
+.shop-d span{background:#eaf0fd;color:#2f5bc4;font-weight:700;font-size:14px;border-radius:8px;padding:4px 9px}
+.shop-t{margin:7px 0 0;font-size:15px;line-height:1.6}
+.shop-h{margin-top:10px;background:var(--chip);border-radius:8px;padding:8px 10px}
+.shop-h p{margin:0;font-size:14px;line-height:1.7;color:#444}
+#eventV .w,#resetV .w{display:inline-block;max-width:100%}
 
 /* 投稿 */
 main{max-width:640px;margin:0 auto;padding:10px 10px calc(env(safe-area-inset-bottom) + 90px)}
@@ -388,7 +400,7 @@ try { S.tb = JSON.parse(ls('tb') || '[]'); } catch (e) { S.tb = []; }
 function keep(r) {
   S.posts = r.posts || []; S.v = r.v || ''; S.tb = r.tb || [];
   try { ls('posts', JSON.stringify(S.posts)); ls('v', S.v); ls('tb', JSON.stringify(S.tb)); } catch (e) {}
-  daiLoad();
+  daiLoad(); htLoad();
 }
 
 /* ---------- 受け口とのやりとり ---------- */
@@ -410,7 +422,7 @@ function refresh(force) {
       return;
     }
     S.w = !!r.w; ls('w', S.w ? '1' : '0'); fabShow();
-    if (r.same) { daiLoad(); if (force) toast('最新です'); return; }
+    if (r.same) { daiLoad(); htLoad(); if (force) toast('最新です'); return; }
     keep(r);
     render();
     if (force) toast('最新にしました');
@@ -738,6 +750,44 @@ function daiLoad() {
     });
   }).catch(function () {});
 }
+
+/* ---------- 版22：横のタブの中身（オーナーが送った形：店名・店リンク・日付▶︎台・補足）。
+   合言葉の奥にしまう（期待値表と同じ置き場の「_イベント日」「_リセット台」。gzip した JSON：{d:[{n:店名, u:店のリンク, r:[{d:[日付], t:台}], h:[補足の行]}]}）。
+   一覧に名前があり、手元の控え（nerainote_ht）と日時がちがうときだけ取りに行く。リンクが空なら出さない ---------- */
+var HT = { event: { n: '_イベント日', v: 'eventV', ttl: 'イベント日' }, reset: { n: '_リセット台', v: 'resetV', ttl: 'リセット台' } }, HD = {};
+try { HD = JSON.parse(ls('ht') || '{}') || {}; } catch (e) { HD = {}; }
+function htKeep() { try { ls('ht', JSON.stringify(HD)); } catch (e) {} }
+function htRender(k) {
+  var x = HT[k], d = HD[k];
+  $(x.v).innerHTML = !d || !d.d || !d.d.length ? '<div class="soon">' + x.ttl + 'は準備中です。<br>できたら、ここに出ます。</div>' : d.d.map(function (m) {
+    return '<article class="shop"><h3>' + wj(m.n) + '</h3>' +
+      (/^https:\/\//.test(m.u || '') ? '<a class="shop-u" href="' + esc(m.u) + '" target="_blank" rel="noopener">お店のページ ›</a>' : '') +
+      (m.r || []).map(function (r) {
+        return '<div class="shop-r"><div class="shop-d">' + (r.d || []).map(function (q) { return '<span>' + esc(q) + '</span>'; }).join('') + '</div>' +
+          (r.t ? '<p class="shop-t">▶︎ ' + wj(r.t) + '</p>' : '') + '</div>';
+      }).join('') +
+      (m.h && m.h.length ? '<div class="shop-h">' + m.h.map(function (q) { return '<p>' + wj(q) + '</p>'; }).join('') + '</div>' : '') +
+      '</article>';
+  }).join('');
+}
+function htLoad() {
+  Object.keys(HT).forEach(function (k) {
+    var x = null;
+    S.tb.forEach(function (t) { if (t.n === HT[k].n) x = t; });
+    if (!x) { if (HD[k]) { delete HD[k]; htKeep(); htRender(k); } return; }
+    if (HD[k] && HD[k].at === x.at) return;
+    var raw = !('DecompressionStream' in window);
+    call({ a: 'hyou', k: S.key, name: HT[k].n, raw: raw ? 1 : 0 }).then(function (r) {
+      if (!r.ok) return;
+      return (r.h ? Promise.resolve(r.h) : gunzip(r.d)).then(function (s) {
+        var d = JSON.parse(s);
+        if (!d || !Array.isArray(d.d)) return;
+        HD[k] = { at: r.at, d: d.d }; htKeep(); htRender(k);
+      });
+    }).catch(function () {});
+  });
+}
+Object.keys(HT).forEach(function (k) { if (HD[k]) htRender(k); });
 
 /* ---------- 一覧 ---------- */
 function render() {
