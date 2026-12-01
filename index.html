@@ -33,7 +33,8 @@
    版21：ノートの画面の上に横のタブ（狙い目・イベント日・リセット台）。イベント日とリセット台は準備中（2026-12-01）
    版22：イベント日のタブに店ごとの中身（店名・店のリンク・日付▶︎台・補足）。中身は合言葉の奥の「_イベント日」（2026-12-01）
    版23：リセット台のタブに台ごとの中身（台名・狙い目・補足）。中身は合言葉の奥の「_リセット台」。狙い目は青い小さな札つきの行（2026-12-01）
-   版24：グールポイント計算を、上から「当選履歴の画像→その履歴でのptの数え方→解放しやすさと解放の期待度→解放の見分け方→狙い撃ち」に組み直した。数える道具と文の練習問題は外した（練習問題は画像つきで作り直す）。ptごとの期待度は合言葉の奥の「_喰ptの解放」（2026-12-01）。画像の線に「今日はここから0pt」「前日」を入れ、画像の下の説明は押すとひらく・たためる形に（はじめはたたむ。2026-12-01）。たためるのは「黄色の線から左へ、古い順に」だけにした（オーナー「黄色の線から左へ、古い順にここだけ」。2026-12-01）。画像の下の説明文は消した（オーナー「この説明いらない」。2026-12-01） */
+   版24：グールポイント計算を、上から「当選履歴の画像→その履歴でのptの数え方→解放しやすさと解放の期待度→解放の見分け方→狙い撃ち」に組み直した。数える道具と文の練習問題は外した（練習問題は画像つきで作り直す）。ptごとの期待度は合言葉の奥の「_喰ptの解放」（2026-12-01）。画像の線に「今日はここから0pt」「前日」を入れ、画像の下の説明は押すとひらく・たためる形に（はじめはたたむ。2026-12-01）。たためるのは「黄色の線から左へ、古い順に」だけにした（オーナー「黄色の線から左へ、古い順にここだけ」。2026-12-01）。画像の下の説明文は消した（オーナー「この説明いらない」。2026-12-01）
+   版25：東京喰種の投稿の「⭕️教材あり」を緑にし、押すとグールポイント計算のページへ飛ぶ。スマホの戻るでノートの同じ所に戻る（2026-12-01） */
 :root{
   --bg:#eef0f3; --card:#fff; --line:#e3e5e9; --ink:#1f2328; --sub:#8b9099; --link:#3d6ee0;
   --head:#fff; --chip:#f2f3f5; --dark:#000;
@@ -245,6 +246,8 @@ textarea.fi.big{min-height:11em}
 .tip-t{position:absolute;width:12px;height:12px;background:#fff;transform:rotate(45deg)}
 /* 版12：台の名前は薄めの緑。押すと台の説明（天井と、G数に関わる示唆のタイミング）の吹き出し。長いときは吹き出しの中だけ動く */
 .dai{color:#3daa68;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none;-webkit-user-select:none;user-select:none}
+/* 版25：投稿の「⭕️教材あり」は台の名前と同じ緑。押すとその教材のページへ */
+.kj{color:#3daa68;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none;-webkit-user-select:none;user-select:none}
 .dai[aria-expanded="true"]{color:#2a8a50}
 /* 版15：画像つきの言葉は黄色（からし色。白の上でも読めるよう濃いめ）。吹き出しの写真は横いっぱい */
 .tw.ty{color:#d29e00}
@@ -593,11 +596,29 @@ function tipRe(pid) {
   TIP[key] = { alts: alts, re: new RegExp(alts.map(function (a) { return '(' + a.src + ')'; }).join('|'), 'gi') };
   return TIP[key];
 }
+/* 版25：オーナー「狙い目ノートの東京グールの⭕️教材ありを緑にしてそのページに飛べるようにして」。投稿の番号 → 3本線のタブ。投稿の中の最初の「⭕️教材あり」（⭕️なしの「教材あり」も）だけ */
+var KJ = { n080: 'ghoul' }, KJ_RE = /(?:\u2B55\uFE0F?)?教材あり/;
+function kjMark(root, pid) {
+  if (!KJ[pid]) return;
+  var walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n, hit = null;
+  while (!hit && (n = walk.nextNode())) if (n.parentElement.closest('.tt') && !n.parentElement.closest('a, button, .tw, .gl, .dai, .kj') && KJ_RE.test(n.nodeValue)) hit = n;
+  if (!hit) return;
+  var m = KJ_RE.exec(hit.nodeValue), w = document.createElement('span'), rest = hit.splitText(m.index);
+  rest.nodeValue = rest.nodeValue.slice(m[0].length);
+  w.className = 'kj'; w.setAttribute('role', 'link'); w.setAttribute('tabindex', '0'); w.setAttribute('data-kj', KJ[pid]); w.textContent = m[0];
+  rest.parentNode.insertBefore(w, rest);
+}
+function goKj(t) {   /* 青い字から用語集へ飛ぶのと同じ：先に積んで、スマホの戻るでノートの同じ所へ */
+  GJ = { y: window.scrollY };
+  history.pushState({ g: 1 }, '');
+  setTab(t);
+}
 function tipMark(root) {
   var used = {}, nodes = [], pid = root.dataset ? root.dataset.id : '';
+  kjMark(root, pid);
   root.querySelectorAll('.tt').forEach(function (el) {
     var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), n;
-    while ((n = walk.nextNode())) if (n.nodeValue.trim() && !n.parentElement.closest('a, button, .tw, .gl, .dai')) nodes.push(n);
+    while ((n = walk.nextNode())) if (n.nodeValue.trim() && !n.parentElement.closest('a, button, .tw, .gl, .dai, .kj')) nodes.push(n);
   });
   nodes.forEach(function (node) {
     var s = node.nodeValue, hit = [], m, T = tipRe(pid), re = T.re;
@@ -651,6 +672,8 @@ function tipShow(w) {
 document.addEventListener('click', function (e) {
   if (e.target.closest('.tip-x')) { tipClose(); return; }
   if (e.target.closest('.tip')) return;
+  var kj = e.target.closest('.kj[data-kj]');
+  if (kj) { tipClose(); goKj(kj.getAttribute('data-kj')); return; }
   var g = e.target.closest('.gl[data-gl]');
   if (g) { tipClose(); goGloss(g.getAttribute('data-gl')); return; }
   var w = e.target.closest('.tw[data-tw], .dai[data-dai]');
@@ -659,7 +682,9 @@ document.addEventListener('click', function (e) {
 });
 document.addEventListener('keydown', function (e) {
   var w = e.target.closest && e.target.closest('.tw[data-tw], .dai[data-dai]'), g = e.target.closest && e.target.closest('.gl[data-gl]');
-  if (g && e.key === 'Enter') { e.preventDefault(); goGloss(g.getAttribute('data-gl')); }
+  var kj = e.target.closest && e.target.closest('.kj[data-kj]');
+  if (kj && e.key === 'Enter') { e.preventDefault(); goKj(kj.getAttribute('data-kj')); }
+  else if (g && e.key === 'Enter') { e.preventDefault(); goGloss(g.getAttribute('data-gl')); }
   else if (w && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); tipShow(w); }
   else if (e.key === 'Escape') tipClose();
 });
