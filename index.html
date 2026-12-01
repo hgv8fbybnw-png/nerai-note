@@ -29,7 +29,8 @@
    版17：用語集の文も、吹き出しと同じく言葉のまとまりの間でだけ改行する（2026-11-27）
    版18：版15の4語（レア役・AT・AT終了画面・アイキャッチ）は青に戻す（写真はそのまま）。黄色はこのあと送られる言葉から（2026-11-27）
    版19：台ごとの黄色の言葉（TPOST）。その投稿の中の言葉だけを黄色にし、押すとグラフの道具で作った画像と説明。1つめは聖闘士星矢黄金十二宮の「上位後」（2026-11-28。画像はオーナーの「写真通りで」で見本の1段目と同じ数字に。「基本12連」はオーナーの言葉で「12連以上後」に）。2つめはゴッドイーターの「ハンニバル敗北後」（2026-11-28。印は137G・43枚のAT。オーナー「左から5個目137g43枚が表記だ」「現在1gを追加して完成」）。3つめはシャーマンキングの「pt計算」、4つめは牙狼 闇を照らす者の「SGB後」（2026-11-28。オーナー「RBからAT４連がラッシュ」で言い方をRBに）。5つめはとある魔術の禁書目録2の「画面右下g数が緑or赤」で、オーナーの写真を切り取って出す（説明の文なし）。6つめはゴジラ対エヴァンゲリオン2の「メニュー画面＝ゴジラ」のゴジラ、7つめはSAO2の「メニュー画面アイテム」のアイテム（どちらも写真だけ。SAO2の写真はオーナーの「アイテムこっち」で画面の左に出るアイテムに差しかえ）。8つめは吉宗真打の「上位後」（星矢と同じ言葉でも投稿ごとに分かれる。画像は当選履歴と差枚グラフの2枚。1200枚の線はオーナーの写真の書きこみどおり）。9つめはからくりサーカス2の「連チャン後CZ2-3g表記」（オーナー「AT連チャン後のCZ2g 表記」「128gまで引き戻し」）。10こめはかぐや様は告らせたいの追記の「最重要項目」（オーナー「CZのみ、CZRB＝どっちも１スルー」。見る場所の下ではなく追記の頭）。11こめはLカバネリ海門決戦の「上位後」（2026-12-01。オーナー「ST/B連チャン中の8表記が海門回想という上位CZの表記」「最も近いこの表記から1250枚以上」。06_データカウンター作成の会話で足した。同じ日にオーナー「ST8から1250獲得の枚数矢印が欲しい」「st8が複数ある場合の起点がどこか」で、起点の8からの黄色の矢印と、8が複数ある例を2枚に。そのあとオーナー「画像一個にして欲しい」で写真の形の1枚だけに）。12こめはスマスロガールズ&パンツァーの「切断注意」（2026-12-01。オーナー「9連以上後AT表記40付近が切断位置」「そのためここからの差枚をカウント」。写真の16連のところだけ）
-   版20：3本線のタブの用語集の下に「グールポイント計算」（東京喰種の喰ptの数え方・数える道具・練習問題）。中身はノートの投稿「東京喰種　喰ptを考慮した狙い方」から。数え始めは0pt（オーナーが選んだ）（2026-11-28） */
+   版20：3本線のタブの用語集の下に「グールポイント計算」（東京喰種の喰ptの数え方・数える道具・練習問題）。中身はノートの投稿「東京喰種　喰ptを考慮した狙い方」から。数え始めは0pt（オーナーが選んだ）（2026-11-28）
+   版21：ノートの画面の上に横のタブ（狙い目・イベント日・リセット台）。イベント日とリセット台は準備中（2026-12-01） */
 :root{
   --bg:#eef0f3; --card:#fff; --line:#e3e5e9; --ink:#1f2328; --sub:#8b9099; --link:#3d6ee0;
   --head:#fff; --chip:#f2f3f5; --dark:#000;
@@ -55,6 +56,10 @@ header{position:sticky;top:0;z-index:5;background:var(--head);border-bottom:1px 
 .search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--sub)}
 .search .clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:13px;color:var(--sub);font-size:18px}
 .count{max-width:640px;margin:6px auto 0;font-size:12px;color:var(--sub)}
+/* 版21：横のタブ（ノートの画面だけ） */
+.htabs{max-width:640px;margin:8px auto 0;display:flex;background:var(--chip);border-radius:10px;padding:3px}
+.htabs button{flex:1;padding:6px 0;border-radius:8px;font-size:14px;font-weight:600;color:var(--sub);-webkit-tap-highlight-color:transparent}
+.htabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 
 /* 投稿 */
 main{max-width:640px;margin:0 auto;padding:10px 10px calc(env(safe-area-inset-bottom) + 90px)}
@@ -272,6 +277,7 @@ body.tipon .fab{opacity:0;pointer-events:none}
       <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
     </button>
   </div>
+  <div class="htabs" id="htabs"><button data-sub="note">狙い目</button><button data-sub="event">イベント日</button><button data-sub="reset">リセット台</button></div>
   <div class="search">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
     <input id="q" type="search" placeholder="ノートを検索" autocomplete="off" enterkeyhint="search">
@@ -284,6 +290,8 @@ body.tipon .fab{opacity:0;pointer-events:none}
 <section class="view hide" id="memoV"></section>
 <section class="view hide" id="termsV"></section>
 <section class="view hide" id="ghoulV"></section>
+<section class="view hide" id="eventV"><div class="soon">イベント日は準備中です。<br>できたら、ここに出ます。</div></section>
+<section class="view hide" id="resetV"><div class="soon">リセット台は準備中です。<br>できたら、ここに出ます。</div></section>
 <section class="view hide" id="quizV"><div class="soon">問題集は準備中です。<br>できたら、ここに出ます。</div></section>
 <div class="tabs hide" id="tabs"><div class="tp"><div class="tp-in" id="tabList"></div></div></div>
 <button class="fab hide" id="fab" aria-label="書く">＋</button>
@@ -749,7 +757,7 @@ function render() {
     frag.appendChild(e);
   }
   list.appendChild(frag);
-  $('count').classList.toggle('hide', !q || TAB !== 'note');
+  $('count').classList.toggle('hide', !q || TAB !== 'note' || SUB !== 'note');
   $('count').textContent = shown + '件';
   requestAnimationFrame(function () {
     list.querySelectorAll('.body.clamp').forEach(function (t) {
@@ -982,16 +990,24 @@ $('mKey').addEventListener('click', function () { $('menu').classList.add('hide'
 var TABS = [['note', 'ノート', 'みんなの狙い目のノート'], ['memo', 'メモ', '自分だけのメモ（このスマホの中だけ）'], ['terms', '用語集', 'スロットの言葉の意味'], ['ghoul', 'グールポイント計算', '東京喰種の喰ptの数え方と数える道具'], ['quiz', '問題集', '準備中']];
 var TAB = ls('tab') || 'note';
 if (!TABS.some(function (t) { return t[0] === TAB; })) TAB = 'note';
-function fabShow() { $('fab').classList.toggle('hide', !(S.w && TAB === 'note')); }
+/* 版21：ノートの画面の横のタブ（オーナー「横タブにイベント日とリセット台の２つのタブを用意して欲しい」）。最後に開いた横のタブを覚える（nerainote_sub） */
+var SUB = ls('sub') || 'note';
+if (['note', 'event', 'reset'].indexOf(SUB) < 0) SUB = 'note';
+function fabShow() { $('fab').classList.toggle('hide', !(S.w && TAB === 'note' && SUB === 'note')); }
 function setTab(t) {
   TAB = t; ls('tab', t); tipClose();
-  $('list').classList.toggle('hide', t !== 'note');
+  var nt = t === 'note' && SUB === 'note';
+  $('htabs').classList.toggle('hide', t !== 'note');
+  [].forEach.call($('htabs').children, function (b) { b.classList.toggle('on', b.dataset.sub === SUB); });
+  $('list').classList.toggle('hide', !nt);
+  $('eventV').classList.toggle('hide', !(t === 'note' && SUB === 'event'));
+  $('resetV').classList.toggle('hide', !(t === 'note' && SUB === 'reset'));
   $('memoV').classList.toggle('hide', t !== 'memo');
   $('termsV').classList.toggle('hide', t !== 'terms');
   $('quizV').classList.toggle('hide', t !== 'quiz');
   $('ghoulV').classList.toggle('hide', t !== 'ghoul');
-  document.querySelector('.search').classList.toggle('hide', t !== 'note');
-  $('count').classList.toggle('hide', t !== 'note' || !S.q);
+  document.querySelector('.search').classList.toggle('hide', !nt);
+  $('count').classList.toggle('hide', !nt || !S.q);
   fabShow();
   $('ttl').textContent = t === 'note' ? '狙い目ノート' : TABS.filter(function (x) { return x[0] === t; })[0][1];
   if (t === 'memo') renderMemos();
@@ -999,6 +1015,11 @@ function setTab(t) {
   if (t === 'ghoul' && !$('ghoulV').firstChild) renderGhoul();
   window.scrollTo(0, 0);
 }
+$('htabs').addEventListener('click', function (e) {
+  var b = e.target.closest('[data-sub]');
+  if (!b || b.dataset.sub === SUB) return;
+  SUB = b.dataset.sub; ls('sub', SUB); setTab('note');
+});
 $('tabBtn').addEventListener('click', function () {
   $('tabList').innerHTML = TABS.map(function (t) {
     return '<button class="ti' + (t[0] === TAB ? ' on' : '') + '" data-tab="' + t[0] + '"><b>' + esc(t[1]) + '</b><span>' + esc(t[2]) + '</span></button>';
