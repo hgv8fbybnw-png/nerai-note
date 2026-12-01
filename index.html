@@ -43,7 +43,8 @@
    版31：解放の例の画像を2段にし、上の段に解放のあと（0ptから数え直して1pt・2pt）を足した（オーナー「解放の後の１から数えるも見せたいから作成して画像更新して」）（2026-12-01）
    版32：グールポイント計算のいちばん下に「練習問題」（レベル1〜6）を足した。問題の画像と問いを出し、「答えを見る」を押すと答えの画像（ptの札・駆け抜けの四角）と数え方が出る（2026-12-01）
    版33：練習問題の見出しを「レベル1」〜「レベル6」だけにした（オーナー「レベルの隣の表記消していいよ」）（2026-12-01）
-   版34：練習問題の画像を作り直した。「今日はここから」の札をやめて、黄色の線の右に前日の履歴と「前日」の札。レベル5・6も朝の0ptから全部の履歴にした。レベル6に差枚グラフ（通常は32Gで46枚へる）をつけた（オーナー「今日はここからをやめて前日表記を作って欲しい」「端折らないで」「レベル6の差枚グラフも作って辻褄が合うように」）（2026-12-01） */
+   版34：練習問題の画像を作り直した。「今日はここから」の札をやめて、黄色の線の右に前日の履歴と「前日」の札。レベル5・6も朝の0ptから全部の履歴にした。レベル6に差枚グラフ（通常は32Gで46枚へる）をつけた（オーナー「今日はここからをやめて前日表記を作って欲しい」「端折らないで」「レベル6の差枚グラフも作って辻褄が合うように」）（2026-12-01）
+   版35：練習問題の問いの文を、見出しの「レベルN」のとなりに少し大きく出した（オーナー「問題文もう少し大きくしてレベルの隣に」）（2026-12-01） */
 :root{
   --bg:#eef0f3; --card:#fff; --line:#e3e5e9; --ink:#1f2328; --sub:#8b9099; --link:#3d6ee0;
   --head:#fff; --chip:#f2f3f5; --dark:#000;
@@ -250,6 +251,10 @@ textarea.fi.big{min-height:11em}
 .gq[open]>summary::after{transform:rotate(-135deg);margin:3px 0 0}
 .gq-a{font-size:20px!important;font-weight:800;margin:10px 0 2px!important}
 .gq-lead{font-size:13px;line-height:1.6;color:var(--sub);margin:0 4px 8px}
+/* 版35：問いの文は「レベルN」のとなりに、少し大きく */
+.gq-h{display:flex;align-items:baseline;gap:10px;margin:0 0 2px}
+.gq-h h3{flex:none;margin:0}
+.term .gq-q{flex:1;min-width:0;font-size:16px;font-weight:700;line-height:1.5;margin:0}
 
 /* 用語の「？」と吹き出し（版5・2026-11-25。オーナーが見本を見て「この形で作る」）。
    四角は出さない：言葉の枠・押したときの灰色（tap-highlight）・吹き出しの枠線はなし。吹き出しは角の丸い面と、言葉を指す小さな三角 */
@@ -1271,6 +1276,7 @@ function gkLoad() {
   }).catch(function () {});
 }
 function gpCard(h, body) { return '<div class="term"><h3>' + esc(h) + '</h3>' + body + '</div>'; }
+function gqCard(h, q, body) { return '<div class="term"><div class="gq-h"><h3>' + esc(h) + '</h3><p class="gq-q">' + wj(q) + '</p></div>' + body + '</div>'; }   /* 版35：練習問題（問いは見出しのとなり） */
 function gpFold(h, body) { return '<details class="term gd"><summary><h3>' + esc(h) + '</h3></summary>' + body + '</details>'; }   /* 版24：押すとひらく。はじめはたたむ */
 function gpP(a) { return a.map(function (l) { return '<p>' + wj(l) + '</p>'; }).join(''); }
 function gpImg(f, h, alt) { return '<figure class="gphoto"><img src="img/' + f + '" width="720" height="' + h + '" alt="' + esc(alt) + '" loading="lazy" decoding="async"></figure>'; }   /* 版32：説明の字のない画像 */
@@ -1314,17 +1320,17 @@ function renderGhoul() {
     '<div class="gh">練習問題</div>' +   /* 版32：オーナー「練習問題をレベル別で用意したい　内容に応じた画像と問題を作成して載せて」。画像は 台の情報/道具の控え/練習問題を作る.py
        版34：線の右に前日の履歴（オーナー「今日はここからをやめて前日表記を作って欲しい」）。レベル5・6も朝から全部（「端折らないで」）。レベル6は差枚グラフつき */
     '<p class="gq-lead">' + wj('どれも朝はリセット。黄色の線より左を0ptから数えます。') + '</p>' +
-    gpCard('レベル1', gpImg('ghoul_zq1.png', 802, 'レベル1の問題の当選履歴') + gpP(['今は何ptですか？']) +
+    gqCard('レベル1', '今は何ptですか？', gpImg('ghoul_zq1.png', 802, 'レベル1の問題の当選履歴') +
       '<details class="gq"><summary>答えを見る</summary><p class="gq-a">12pt</p>' + gpImg('ghoul_za1.png', 802, 'レベル1の答え') + gpP(['CZ失敗が9回、駆け抜けが3回で12ptです。', '4連はATが続いたので、ふえません。']) + '</details>') +
-    gpCard('レベル2', gpImg('ghoul_zq2.png', 538, 'レベル2の問題の当選履歴') + gpP(['エピソードボーナスの回数の画面は0回でした。今は何ptですか？']) +
+    gqCard('レベル2', 'エピソードボーナスの回数の画面は0回でした。今は何ptですか？', gpImg('ghoul_zq2.png', 538, 'レベル2の問題の当選履歴') +
       '<details class="gq"><summary>答えを見る</summary><p class="gq-a">10pt</p>' + gpImg('ghoul_za2.png', 538, 'レベル2の答え') + gpP(['287GのATは64枚で、回数の画面も0回なのでAT直撃です。うしろのATと2連になるので駆け抜けではなく、ふえません。', 'CZ失敗が7回、駆け抜けが3回で10ptです。']) + '</details>') +
-    gpCard('レベル3', gpImg('ghoul_zq3.png', 538, 'レベル3の問題の当選履歴') + gpP(['エピソードボーナスの回数の画面は1回でした。今は何ptですか？']) +
+    gqCard('レベル3', 'エピソードボーナスの回数の画面は1回でした。今は何ptですか？', gpImg('ghoul_zq3.png', 538, 'レベル3の問題の当選履歴') +
       '<details class="gq"><summary>答えを見る</summary><p class="gq-a">9pt</p>' + gpImg('ghoul_za3.png', 538, 'レベル3の答え') + gpP(['G数が10以上のATが3回ありますが、回数の画面は1回なので、エピソードボーナスは102枚の156GのATだけです。エピボ＋ATで1連＝駆け抜けなので＋1です。', '213G（58枚）と341G（76枚）はAT直撃なので、ふえません。', 'CZ失敗が5回、駆け抜けが3回、エピボ＋ATが1回で9ptです。']) + '</details>') +
-    gpCard('レベル4', gpImg('ghoul_zq4.png', 802, 'レベル4の問題の当選履歴') + gpP(['今は何ptですか？']) +
+    gqCard('レベル4', '今は何ptですか？', gpImg('ghoul_zq4.png', 802, 'レベル4の問題の当選履歴') +
       '<details class="gq"><summary>答えを見る</summary><p class="gq-a">2pt</p>' + gpImg('ghoul_za4.png', 802, 'レベル4の答え') + gpP(['95GのCZのあとの、AT中20G・72枚のATが解放です（10pt目）。', '解放のあと0ptから数え直して、CZ失敗1回と駆け抜け1回で2ptです。']) + '</details>') +
-    gpCard('レベル5', gpImg('ghoul_zq5.png', 802, 'レベル5の問題の当選履歴') + gpP(['今は何ptですか？']) +
+    gqCard('レベル5', '今は何ptですか？', gpImg('ghoul_zq5.png', 802, 'レベル5の問題の当選履歴') +
       '<details class="gq"><summary>答えを見る</summary><p class="gq-a">8pt</p>' + gpImg('ghoul_za5.png', 802, 'レベル5の答え') + gpP(['CZ失敗2回と駆け抜け1回で3ptのあと、11連（10連以上）で切断して0ptにもどります。', 'そのあとCZ失敗が6回、駆け抜けが2回で8ptです。']) + '</details>') +
-    gpCard('レベル6', gpImg('ghoul_zq6.png', 802, 'レベル6の問題の当選履歴') + gpImg('ghoul_zsq6.png', 600, 'レベル6の差枚グラフ') + gpP(['差枚グラフも見て、今は何ptですか？']) +
+    gqCard('レベル6', '差枚グラフも見て、今は何ptですか？', gpImg('ghoul_zq6.png', 802, 'レベル6の問題の当選履歴') + gpImg('ghoul_zsq6.png', 600, 'レベル6の差枚グラフ') +
       '<details class="gq"><summary>答えを見る</summary><p class="gq-a">10pt</p>' + gpImg('ghoul_za6.png', 802, 'レベル6の答え') + gpImg('ghoul_zsa6.png', 600, 'レベル6の答えの差枚グラフ') + gpP(['8連のなかのAT 8が上位CZです。上位CZに入ったときの差枚は−969枚（マイナス）なので切れません。8連は10連より少ないので、これでも切れません。', 'CZ失敗が7回、駆け抜けが3回で10ptです。']) + '</details>');
   gkDraw();
 }
