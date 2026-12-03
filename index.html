@@ -47,7 +47,8 @@
    版35：練習問題の問いの文を、見出しの「レベルN」のとなりに少し大きく出した（オーナー「問題文もう少し大きくしてレベルの隣に」）（2026-12-01）
    版36：3本線のタブのグールポイント計算の下に「VVV2ポイント計算」（ヴァルヴレイヴ2の革命ptの数え方）。グールと同じ作り（当選履歴の画像→数え方→規定ptと最強区間→最強区間の見分け方→強ラッシュ区間→練習問題）。中身はノートの投稿「VVV2 理論編」「VVV2 狙い目」とオーナーの言葉（2026-12-01）
    版37：VVV2の画像と数え方を本物のデータカウンターどおりにした。革命ボーナスは「CZ→AT 1」（獲得枚数400枚以上）で、次にATが続けば成功・続かなければ失敗。5G以上のATは直撃か引き戻し（72G以内）。CZだけ・CZ→RBは無視。数え方は「成功-失敗-ラッシュ」（1-1-5）。打てる台・打てない台を足した。本物の写真の例をつけた（オーナーの言葉と写真・2026-12-01）
-   版38：VVV2で、RBのあとのラッシュもptを数えるようにした（オーナー「rb後のラッシュはpt計算する」）。ラッシュのないCZ→RBは無視のまま。見本とレベル1の画像にRB後のラッシュを入れた（2026-12-01） */
+   版38：VVV2で、RBのあとのラッシュもptを数えるようにした（オーナー「rb後のラッシュはpt計算する」）。ラッシュのないCZ→RBは無視のまま。見本とレベル1の画像にRB後のラッシュを入れた（2026-12-01）
+   版39：3本線のタブの「問題集」（準備中）を消した（オーナー「横タブの問題集を消して」・2026-12-03）。前に問題集を開いていたスマホはノートが開く */
 :root{
   --bg:#eef0f3; --card:#fff; --line:#e3e5e9; --ink:#1f2328; --sub:#8b9099; --link:#3d6ee0;
   --head:#fff; --chip:#f2f3f5; --dark:#000;
@@ -334,7 +335,6 @@ body.tipon .fab{opacity:0;pointer-events:none}
 <section class="view hide" id="vvvV"></section>
 <section class="view hide" id="eventV"><div class="soon">イベント日は準備中です。<br>できたら、ここに出ます。</div></section>
 <section class="view hide" id="resetV"><div class="soon">リセット台は準備中です。<br>できたら、ここに出ます。</div></section>
-<section class="view hide" id="quizV"><div class="soon">問題集は準備中です。<br>できたら、ここに出ます。</div></section>
 <div class="tabs hide" id="tabs"><div class="tp"><div class="tp-in" id="tabList"></div></div></div>
 <button class="fab hide" id="fab" aria-label="書く">＋</button>
 
@@ -1094,7 +1094,7 @@ $('mKey').addEventListener('click', function () { $('menu').classList.add('hide'
 /* ---------- 3本線で切り替える（版6・2026-11-25） ----------
    オーナー「狙い目ノートと書いてあるところの右に3本線を用意してタブを切り替えられるようにして欲しい」。
    ノート・メモ（1人1人が自由に使える。このスマホの中だけに残り、ほかの人には見えない）・用語集・問題集（中身はこれから。オーナー「一旦ステイ」） */
-var TABS = [['note', 'ノート', 'みんなの狙い目のノート'], ['memo', 'メモ', '自分だけのメモ（このスマホの中だけ）'], ['terms', '用語集', 'スロットの言葉の意味'], ['ghoul', 'グールポイント計算', '東京喰種の喰ptの数え方と数える道具'], ['vvv', 'VVV2ポイント計算', 'ヴァルヴレイヴ2の革命ptの数え方'], ['quiz', '問題集', '準備中']];
+var TABS = [['note', 'ノート', 'みんなの狙い目のノート'], ['memo', 'メモ', '自分だけのメモ（このスマホの中だけ）'], ['terms', '用語集', 'スロットの言葉の意味'], ['ghoul', 'グールポイント計算', '東京喰種の喰ptの数え方と数える道具'], ['vvv', 'VVV2ポイント計算', 'ヴァルヴレイヴ2の革命ptの数え方']];
 var TAB = ls('tab') || 'note';
 if (!TABS.some(function (t) { return t[0] === TAB; })) TAB = 'note';
 /* 版21：ノートの画面の横のタブ（オーナー「横タブにイベント日とリセット台の２つのタブを用意して欲しい」）。最後に開いた横のタブを覚える（nerainote_sub） */
@@ -1111,7 +1111,6 @@ function setTab(t) {
   $('resetV').classList.toggle('hide', !(t === 'note' && SUB === 'reset'));
   $('memoV').classList.toggle('hide', t !== 'memo');
   $('termsV').classList.toggle('hide', t !== 'terms');
-  $('quizV').classList.toggle('hide', t !== 'quiz');
   $('ghoulV').classList.toggle('hide', t !== 'ghoul');
   $('vvvV').classList.toggle('hide', t !== 'vvv');
   document.querySelector('.search').classList.toggle('hide', !nt);
