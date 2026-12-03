@@ -48,7 +48,9 @@
    版36：3本線のタブのグールポイント計算の下に「VVV2ポイント計算」（ヴァルヴレイヴ2の革命ptの数え方）。グールと同じ作り（当選履歴の画像→数え方→規定ptと最強区間→最強区間の見分け方→強ラッシュ区間→練習問題）。中身はノートの投稿「VVV2 理論編」「VVV2 狙い目」とオーナーの言葉（2026-12-01）
    版37：VVV2の画像と数え方を本物のデータカウンターどおりにした。革命ボーナスは「CZ→AT 1」（獲得枚数400枚以上）で、次にATが続けば成功・続かなければ失敗。5G以上のATは直撃か引き戻し（72G以内）。CZだけ・CZ→RBは無視。数え方は「成功-失敗-ラッシュ」（1-1-5）。打てる台・打てない台を足した。本物の写真の例をつけた（オーナーの言葉と写真・2026-12-01）
    版38：VVV2で、RBのあとのラッシュもptを数えるようにした（オーナー「rb後のラッシュはpt計算する」）。ラッシュのないCZ→RBは無視のまま。見本とレベル1の画像にRB後のラッシュを入れた（2026-12-01）
-   版39：3本線のタブの「問題集」（準備中）を消した（オーナー「横タブの問題集を消して」・2026-12-03）。前に問題集を開いていたスマホはノートが開く */
+   版39：3本線のタブの「問題集」（準備中）を消した（オーナー「横タブの問題集を消して」・2026-12-03）。前に問題集を開いていたスマホはノートが開く
+   版40：ほかのツールの写し（北斗・沖ドキGOLD・ToLOVEるなど）を、投稿のツールリンクに2つ目の表のボタンとして足した。名前が「メーター」「カウンター」で終わる道具のボタンは「の期待値表」をつけない（2026-12-03）
+   版41：台ごとの「駆け抜け」「スルー」を紫の字にし、押すと前からの説明の下に「⚠️この台の表記」とデータカウンターの画像（オーナー「各台のノートの駆け抜け or スルーのところに当てはめて欲しい」「色は紫で」「今入っている説明に⚠️表記みたいな感じで画像を入れて欲しい」・2026-12-03。06の会話） */
 :root{
   --bg:#eef0f3; --card:#fff; --line:#e3e5e9; --ink:#1f2328; --sub:#8b9099; --link:#3d6ee0;
   --head:#fff; --chip:#f2f3f5; --dark:#000;
@@ -278,6 +280,10 @@ textarea.fi.big{min-height:11em}
 /* 版15：画像つきの言葉は黄色（からし色。白の上でも読めるよう濃いめ）。吹き出しの写真は横いっぱい */
 .tw.ty{color:#d29e00}
 .tw.ty[aria-expanded="true"]{color:#a87e00}
+/* 版41：台ごとの駆け抜け・スルーは紫。吹き出しの「⚠️」の行も紫の太字 */
+.tw.tp{color:#8e4fd6}
+.tw.tp[aria-expanded="true"]{color:#6f35b5}
+.tip p.pw{color:#8e4fd6;font-weight:700;margin-top:4px}
 .tip .timg{margin:6px -32px 6px 0}
 .tip .timg img{display:block;width:100%;height:auto;border-radius:10px;background:#f2f3f5}
 .tip .timg figcaption{font-size:12px;color:var(--sub);margin-top:3px}
@@ -515,10 +521,12 @@ function linkify(s) {
 /* ツールリンクの「期待値表:名前」の行は、押すと表が開くボタンにする（版3） */
 var HY = /^\s*期待値表\s*[:：]\s*(\S+)\s*$/;
 function tbOf(n) { for (var i = 0; i < S.tb.length; i++) if (S.tb[i].n === n) return S.tb[i]; return { n: n, t: n, at: '' }; }
+/* 版40：表の名前が「メーター」「カウンター」で終わる道具（数える道具）は「の期待値表」をつけない */
+function hyLabel(n) { var t = tbOf(n).t || n; return /(メーター|カウンター)$/.test(t) ? t : t + ' の期待値表'; }
 function tools(v) {
   return v.split('\n').map(function (l) {
     var m = HY.exec(l);
-    return m ? '<button class="hy" data-act="hyou" data-name="' + esc(m[1]) + '">' + esc(tbOf(m[1]).t || m[1]) + ' の期待値表 ›</button>' : linkify(l);
+    return m ? '<button class="hy" data-act="hyou" data-name="' + esc(m[1]) + '">' + esc(hyLabel(m[1])) + ' ›</button>' : linkify(l);
   }).join('\n');
 }
 function fmt(at) {
@@ -585,7 +593,24 @@ var TPOST = [
   { "post": "n035", "w": "サブ液晶(桜以上)", "al": ["サブ液晶（桜以上）"], "d": [],
     "pic": [["img/kabaneri_sub1.jpg", 480, 742, "例：サブ液晶"]] },
   { "post": "n130", "w": "切断注意", "d": ["9連以上したあとの、40G付近のAT表記（データカウンターではBB）が切断位置です。", "そのため、差枚はここから数えます。"],
-    "pic": [["img/garupan_setsudan1.png", 720, 538, "例：11連のあとのBB 38G（左が新しい）"]] }
+    "pic": [["img/garupan_setsudan1.png", 720, 538, "例：11連のあとのBB 38G（左が新しい）"]] },
+  /* 版41（2026-12-03）：台ごとの駆け抜け・スルー（紫）。of の言葉の前からの説明の下に d（⚠️の行）と画像。画像は 台の情報/道具の控え の 駆け抜け_*.json・スルー_*.json */
+  { "post": "n035", "w": "駆け抜け", "c": "pu", "of": "駆け抜け", "d": ["⚠️この台の駆け抜け表記：ST/B▶初当Bのセット"],
+    "pic": [["img/kakenuke_stb1.png", 720, 274, "例：駆け抜け表記（左が新しい）"]] },
+  { "post": "n012", "w": "駆け抜け", "c": "pu", "of": "駆け抜け", "d": ["⚠️この台の駆け抜け表記：ST/B▶初当Bのセット"],
+    "pic": [["img/kakenuke_stb1.png", 720, 274, "例：駆け抜け表記（左が新しい）"]] },
+  { "post": "n080", "w": "駆け抜け", "c": "pu", "of": "駆け抜け", "d": ["⚠️この台の駆け抜け表記：CZ▶AT"],
+    "pic": [["img/kakenuke_ghoul1.png", 720, 274, "例：駆け抜け表記（左が新しい）"]] },
+  { "post": "n080", "w": "スルー", "c": "pu", "of": "スルー/何スルー", "d": ["⚠️この台のスルー表記：CZのみ"],
+    "pic": [["img/through_ghoul1.png", 720, 274, "例：スルー表記（左が新しい）"]] },
+  { "post": "n009", "w": "駆け抜け", "c": "pu", "of": "駆け抜け", "d": ["⚠️この台の駆け抜け表記：RB1つのみ"],
+    "pic": [["img/kakenuke_paripi1.png", 720, 274, "例：駆け抜け表記（左が新しい）"]] },
+  { "post": "n069", "w": "スルー", "c": "pu", "of": "スルー/何スルー", "d": ["⚠️この台のスルー表記：CZのみ、CZ▶RBのセット"],
+    "pic": [["img/through_czrb1.png", 720, 274, "例：スルー表記（左が新しい）"]] },
+  { "post": "n108", "w": "スルー", "c": "pu", "of": "スルー/何スルー", "d": ["⚠️この台のスルー表記：CZのみ、CZ▶RBのセット"],
+    "pic": [["img/through_czrb1.png", 720, 274, "例：スルー表記（左が新しい）"]] },
+  { "post": "n114", "w": "駆け抜け", "c": "pu", "of": "駆け抜け", "d": ["⚠️この台の駆け抜け表記：初当/神堕▶ATのセット"],
+    "pic": [["img/kakenuke_godeater1.png", 720, 274, "例：駆け抜け表記（左が新しい）"]] }
 ];
 var TALL = TERMS.concat(TERMS_X, TPOST);
 /* 版18：黄色にする言葉（オーナー「さっき黄色にしてっていったところは青でいいや」「次から送るものを黄色で」）。写真の有る無しとは別に決める */
@@ -610,11 +635,12 @@ var TIP = {};   /* 版19：投稿ごと（台ごとの言葉がある投稿だ�
 function tipRe(pid) {
   var key = TPOST.some(function (t) { return t.post === pid; }) ? pid : '';
   if (TIP[key]) return TIP[key];
-  var alts = [];
+  var alts = [], mine = {};
+  TPOST.forEach(function (t) { if (t.post === key) t.w.split('/').concat(t.al || []).forEach(function (a) { mine[a.trim()] = 1; }); });
   TALL.forEach(function (t, i) {
     if (t.post && t.post !== key) return;
     t.w.split('/').concat(t.al || []).forEach(function (a) {
-      a = a.trim(); if (!a) return;
+      a = a.trim(); if (!a || (!t.post && mine[a])) return;   /* 版41 */
       var wild = a.indexOf('◯◯') >= 0;
       alts.push({ src: wild ? a.split('◯◯').map(reEsc).join('(?:[A-Za-z]{2,5}|ボーナス)') : reEsc(a), i: i, g: '', ascii: /^[A-Za-z]+$/.test(a), n: wild ? 99 : a.length });
     });
@@ -671,7 +697,7 @@ function tipMark(root) {
         w.textContent = s.slice(x[0], x[1]);
         f.appendChild(w); last = x[1]; return;
       }
-      w.className = TYEL[TALL[x[2]].w] || TALL[x[2]].post ? 'tw ty' : 'tw'; w.setAttribute('role', 'button'); w.setAttribute('tabindex', '0'); w.setAttribute('aria-expanded', 'false'); w.setAttribute('data-tw', String(x[2]));
+      w.className = TALL[x[2]].c === 'pu' ? 'tw tp' : TYEL[TALL[x[2]].w] || TALL[x[2]].post ? 'tw ty' : 'tw'; w.setAttribute('role', 'button'); w.setAttribute('tabindex', '0'); w.setAttribute('aria-expanded', 'false'); w.setAttribute('data-tw', String(x[2]));
       w.textContent = s.slice(x[0], x[1]);
       f.appendChild(w); last = x[1];
     });
@@ -687,7 +713,7 @@ function tipShow(w) {
   if (same || !t) return;
   var el = document.createElement('div'), name = dai ? t.n : t.w;
   el.className = 'tip'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', name);
-  el.innerHTML = '<i class="tip-t" aria-hidden="true"></i><b>' + esc(name) + '</b>' + (dai ? daiHtml(t) : (t.pic ? '' : timgHtml(t.w)) + t.d.map(function (x) { return '<p>' + wj(x) + '</p>'; }).join('') + (t.pic ? timgHtml(t.w, t.pic) : ''))
+  el.innerHTML = '<i class="tip-t" aria-hidden="true"></i><b>' + esc(name) + '</b>' + (dai ? daiHtml(t) : (t.pic ? '' : timgHtml(t.w)) + (t.of ? (TERMS.filter(function (u) { return u.w === t.of; })[0] || { d: [] }).d : []).concat(t.d).map(function (x) { return (x.indexOf('⚠️') === 0 ? '<p class="pw">' : '<p>') + wj(x) + '</p>'; }).join('') + (t.pic ? timgHtml(t.w, t.pic) : ''))
     + '<button type="button" class="tip-x" aria-label="閉じる">×</button>';
   document.body.appendChild(el);
   var c = (w.closest('.card') || $('list')).getBoundingClientRect(), r = w.getBoundingClientRect(), x0 = c.left + 8, wd = Math.max(200, c.width - 16);
@@ -1031,7 +1057,7 @@ function hyToCache(n, at, html) {
 function gunzip(d) { return new Response(b64blob(d, 'application/gzip').stream().pipeThrough(new DecompressionStream('gzip'))).text(); }
 function openHyou(n) {
   var my = ++HYO, tb = tbOf(n), raw = !('DecompressionStream' in window);
-  $('hyTitle').textContent = (tb.t || n) + ' の期待値表';
+  $('hyTitle').textContent = hyLabel(n);
   $('hyWait').textContent = '表を出しています…'; $('hyWait').classList.remove('hide');
   var old = $('hyv').querySelector('iframe'); if (old) old.remove();
   $('hyv').classList.remove('hide'); document.body.style.overflow = 'hidden';
