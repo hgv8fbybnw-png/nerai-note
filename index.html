@@ -109,9 +109,10 @@ main{max-width:640px;margin:0 auto;padding:10px 10px calc(env(safe-area-inset-bo
 .ph.n1 .t{aspect-ratio:var(--ar,1.6);max-height:78vh}
 .ph.n2{grid-template-columns:1fr 1fr}
 .ph.n2 .t{aspect-ratio:1}
-.ph.nm{grid-template-columns:repeat(3,1fr)}
-.ph.nm .t{aspect-ratio:1}
-.ph.nm .t:first-child{grid-column:1/-1;aspect-ratio:1.6}
+/* 版42：3枚以上の写真の並びは n3（前の nm は台名の行と同じ名前で、写真の下に余白がつき「+N」が太字になっていた） */
+.ph.n3{grid-template-columns:repeat(3,1fr)}
+.ph.n3 .t{aspect-ratio:1}
+.ph.n3 .t:first-child{grid-column:1/-1;aspect-ratio:1.6}
 .body{padding:12px 14px 4px}
 .body.clamp{max-height:12.8em;overflow:hidden}
 .nm{font-size:16px;font-weight:700;line-height:1.5;margin:0 0 6px;overflow-wrap:anywhere}
@@ -280,9 +281,10 @@ textarea.fi.big{min-height:11em}
 /* 版15：画像つきの言葉は黄色（からし色。白の上でも読めるよう濃いめ）。吹き出しの写真は横いっぱい */
 .tw.ty{color:#d29e00}
 .tw.ty[aria-expanded="true"]{color:#a87e00}
-/* 版41：台ごとの駆け抜け・スルーは紫。吹き出しの「⚠️」の行も紫の太字 */
-.tw.tp{color:#8e4fd6}
-.tw.tp[aria-expanded="true"]{color:#6f35b5}
+/* 版41：台ごとの駆け抜け・スルーは紫。吹き出しの「⚠️」の行も紫の太字
+   版42：目印は tpu（前の tp は3本線のメニューの白い板と同じ名前で、紫の字が白く大きくなっていた） */
+.tw.tpu{color:#8e4fd6}
+.tw.tpu[aria-expanded="true"]{color:#6f35b5}
 .tip p.pw{color:#8e4fd6;font-weight:700;margin-top:4px}
 .tip .timg{margin:6px -32px 6px 0}
 .tip .timg img{display:block;width:100%;height:auto;border-radius:10px;background:#f2f3f5}
@@ -697,7 +699,7 @@ function tipMark(root) {
         w.textContent = s.slice(x[0], x[1]);
         f.appendChild(w); last = x[1]; return;
       }
-      w.className = TALL[x[2]].c === 'pu' ? 'tw tp' : TYEL[TALL[x[2]].w] || TALL[x[2]].post ? 'tw ty' : 'tw'; w.setAttribute('role', 'button'); w.setAttribute('tabindex', '0'); w.setAttribute('aria-expanded', 'false'); w.setAttribute('data-tw', String(x[2]));
+      w.className = TALL[x[2]].c === 'pu' ? 'tw tpu' : TYEL[TALL[x[2]].w] || TALL[x[2]].post ? 'tw ty' : 'tw'; w.setAttribute('role', 'button'); w.setAttribute('tabindex', '0'); w.setAttribute('aria-expanded', 'false'); w.setAttribute('data-tw', String(x[2]));
       w.textContent = s.slice(x[0], x[1]);
       f.appendChild(w); last = x[1];
     });
@@ -905,7 +907,7 @@ function card(p) {
   var h = '<div class="meta"><time>' + esc(fmt(p.at)) + '</time>' + (S.w ? '<button class="dots" data-act="menu" aria-label="この投稿のメニュー">⋯</button>' : '') + '</div>';
   var im = p.imgs || [];
   if (im.length) {
-    var cls = im.length === 1 ? 'n1' : im.length === 2 ? 'n2' : 'nm', show = im.length > 4 ? 4 : im.length;
+    var cls = im.length === 1 ? 'n1' : im.length === 2 ? 'n2' : 'n3', show = im.length > 4 ? 4 : im.length;
     var style = im.length === 1 && im[0].w && im[0].h ? ' style="--ar:' + Math.max(im[0].w / im[0].h, 0.56).toFixed(3) + '"' : '';
     h += '<div class="ph ' + cls + '">';
     for (var i = 0; i < show; i++) {
